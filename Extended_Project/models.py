@@ -77,7 +77,10 @@ def load_model(entry, package_root, device="cpu"):
     return model.to(device).eval()
 
 
-def verify_models(package_root, inputs_root=None):
+def verify_models(package_root, inputs_root=None, *, device="cpu"):
+    device = torch.device(device)
+    if device.type == "cuda" and not torch.cuda.is_available():
+        raise RuntimeError("CUDA is required. In Colab, select Runtime → Change runtime type → GPU.")
     root = Path(package_root)
     rows = json.loads((root / "weights/manifest.json").read_text())
     failures = [entry["id"] for entry in rows if not entry.get("file")]
@@ -85,20 +88,25 @@ def verify_models(package_root, inputs_root=None):
         raise FileNotFoundError("Missing report checkpoints: " + ", ".join(failures))
     results = []
     for entry in rows:
-        model = load_model(entry, root)
+        model = load_model(entry, root, device)
         params = sum(p.numel() for p in model.parameters())
         if entry.get("parameters"):
             assert params == entry["parameters"], (entry["id"], params, entry["parameters"])
-        row = dict(model=entry["id"], parameters=params, loaded=True)
+        row = dict(model=entry["id"], parameters=params, loaded=True,
+                   device=str(next(model.parameters()).device))
         fixture = Path(inputs_root) / "model_inputs" / (entry["architecture"] + ".npz") if inputs_root else None
-        if fixture is not None and fixture.is_file():
+        if fixture is not None:
+            if not fixture.is_file():
+                raise FileNotFoundError(f"Missing encoded inference input: {fixture}")
             keys = {
                 "legacy_gnn": ("node", "edge", "mask", "ctx", "member", "dp", "desc"),
                 "m4_gnn": ("node", "edge", "mask", "ctx", "member", "dp", "desc", "ids", "roles"),
                 "periodic_cnn": ("image", "phase", "node", "mask", "ctx", "member", "dp", "desc", "ids", "roles"),
             }[entry["architecture"]]
             with np.load(fixture, allow_pickle=False) as batch, torch.inference_mode():
-                scores = model(*(torch.from_numpy(batch[k]) for k in keys))
+                scores = model(*(torch.from_numpy(batch[k]).to(device) for k in keys))
+            if scores.device.type != device.type:
+                raise RuntimeError(f"{entry['id']} produced scores on {scores.device}; requested {device}")
             assert scores.ndim == 3 and scores.shape[-1] == 4 and torch.isfinite(scores).all()
             row["candidates_in_frozen_menu"] = scores.shape[1]
             row["selected_candidate"] = int(scores[0, :, 0].argmax())

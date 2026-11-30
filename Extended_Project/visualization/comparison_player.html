@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<title>Lattice comparison</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #202020; background: white; font: 15px "Times New Roman", "Liberation Serif", "DejaVu Serif", serif; }
+header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 10px 8px; border-bottom: 1px solid #ccc; }
+h2, h3, p { margin: 0; }
+h2 { font-size: 20px; }
+small, .note { color: #555; }
+fieldset { border: 0; padding: 8px; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 13px; }
+legend, label { font-size: 14px; }
+.controls { display: flex; align-items: center; gap: 8px; padding: 4px 8px; }
+button, select { background: white; color: #222; border: 1px solid #777; border-radius: 3px; padding: 4px 7px; font: inherit; }
+input[type=range] { flex: 1; accent-color: #333; }
+input[type=checkbox] { accent-color: #333; }
+.panels { display: flex; gap: 10px; overflow-x: auto; padding: 8px; min-height: 156px; }
+article { flex: 1 0 105px; min-width: 0; text-align: center; }
+article h3 { font-size: 15px; min-height: 20px; }
+canvas { max-width: 102px; width: 100%; aspect-ratio: 1; border: 1px solid #696969; image-rendering: pixelated; display: block; margin: 4px auto; }
+article .note { font-size: 13px; }
+figure { margin: 0; min-width: 0; }
+figcaption { text-align: center; margin-top: 4px; }
+.charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 3px 7px; gap: 8px; }
+svg { display: block; width: 100%; font-family: inherit; }
+</style>
+<header><h2 id="title"></h2><small id="conditions"></small></header>
+<fieldset id="methods"><legend>Compare methods</legend></fieldset>
+<div class="controls"><button id="play">Play</button><label for="speed">Speed</label>
+<select id="speed"><option value="2">2 steps/s</option><option value="6">6 steps/s</option><option value="12">12 steps/s</option></select>
+<label for="quantity" id="quantityLabel">Stiffness</label><select id="quantity" aria-label="Stiffness plotted">
+<option value="minimum">Minimum</option><option value="0">Ex</option><option value="1">Ey</option><option value="2">Gxy</option>
+</select>
+<label for="step">Step</label><input id="step" type="range" min="0" value="0"><output id="position" for="step"></output></div>
+<div class="panels" id="panels"></div>
+<div class="charts">
+  <figure><svg id="metric" viewBox="0 0 420 156" role="img"></svg><figcaption id="metricTitle"></figcaption></figure>
+  <figure><svg id="material" viewBox="0 0 420 156" role="img"></svg><figcaption>Solid area (%)</figcaption></figure>
+</div>
+<script>
+const record = __PAYLOAD__;
+const $ = id => document.getElementById(id);
+const tracks = Object.entries(record.tracks);
+const resolution = record.resolution ?? 100;
+const randomWalk = record.mode === "random";
+const reconstructed = !record.limits && !randomWalk;
+const defaultTracks = new Set(["SIMP", "GNN · M4 2-layer", "GNN · M4 3-layer", "CNN · full",
+    "16 cores", "32 cores", "64 cores", "Teacher · 8 candidates", "Accepted reconstruction"]);
+const lines = [
+    ["#222", ""], ["#777", "3 2"], ["#555", "8 2 2 2"], ["#222", "2 3"],
+    ["#535353", "8 4"], ["#161616", ""], ["#555", "10 3 2 3"], ["#444", "4 4"]
+];
+const selected = new Set(tracks.filter(([name]) => defaultTracks.has(name)).map(([name]) => name));
+if (!selected.size) tracks.forEach(([name]) => selected.add(name));
+$("title").textContent = record.seed ? `${record.task} · Start ${record.seed}` : record.task;
+$("conditions").textContent = reconstructed ? "Black = solid · white = pore · verified reconstruction"
+    : randomWalk ? "Independent starts by core count · same action seed · no fixed demand"
+    : `Black = solid · white = pore  |  Ex ≥ ${record.limits[0].toFixed(3)} · Ey ≥ ${record.limits[1].toFixed(3)} · Gxy ≥ ${record.limits[2].toFixed(3)}`;
+$("quantity").hidden = $("quantityLabel").hidden = reconstructed;
+if (randomWalk) {
+    $("quantity").querySelector('[value="minimum"]').remove();
+    $("quantity").value = "0";
+}
+const moduli = ["Ex", "Ey", "Gxy"];
+
+function element(tag, parent, text) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    parent.append(node);
+    return node;
+}
+
+tracks.forEach(([name], index) => {
+    const label = element("label", $("methods"));
+    const checkbox = element("input", label);
+    checkbox.type = "checkbox";
+    checkbox.checked = selected.has(name);
+    const [colour, dash] = lines[index % lines.length];
+    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("width", "20");
+    icon.setAttribute("height", "10");
+    icon.style.display = "inline-block";
+    icon.style.width = "20px";
+    svgNode(icon, "line", {x1: 0, y1: 6, x2: 20, y2: 6, stroke: colour, "stroke-dasharray": dash, "stroke-width": 2});
+    label.append(icon, " ", name);
+    checkbox.addEventListener("change", () => {
+        if (checkbox.checked) selected.add(name);
+        else selected.delete(name);
+        rebuild();
+    });
+});
+
+const tiles = new Map();
+function makeTile(name, reference) {
+    const tile = element("article", $("panels"));
+    element("h3", tile, name);
+    const canvas = element("canvas", tile);
+    canvas.width = canvas.height = resolution;
+    canvas.setAttribute("aria-label", name + " geometry");
+    const note = element("p", tile);
+    note.className = "note";
+    if (!reference) tiles.set(name, [canvas, note]);
+    return [canvas, note];
+}
+function pixels(canvas, raw) {
+    const context = canvas.getContext("2d");
+    context.fillStyle = "white";
+    context.fillRect(0, 0, resolution, resolution);
+    if (!raw) {
+        context.fillStyle = "#555";
+        context.font = "9px serif";
+        context.textAlign = "center";
+        context.fillText("No saved mask", resolution / 2, resolution / 2);
+        return;
+    }
+    const binary = atob(raw);
+    const image = context.createImageData(resolution, resolution);
+    for (let i = 0; i < resolution * resolution; i++) {
+        const shade = (binary.charCodeAt(i >> 3) >> (7 - (i & 7))) & 1 ? 0 : 255;
+        image.data.set([shade, shade, shade, 255], i * 4);
+    }
+    context.putImageData(image, 0, 0);
+}
+
+function ratio(frame) {
+    return Math.min(...frame[3].map((value, index) => value / record.limits[index]));
+}
+function metric(frame) {
+    if (reconstructed) return frame[3][0];
+    const selectedModulus = $("quantity").value;
+    if (randomWalk) return frame[3][Number(selectedModulus)];
+    return selectedModulus === "minimum" ? ratio(frame)
+        : frame[3][Number(selectedModulus)] / record.limits[Number(selectedModulus)];
+}
+function rebuild() {
+    $("panels").replaceChildren();
+    tiles.clear();
+    tracks.filter(([name]) => selected.has(name)).forEach(([name]) => makeTile(name, false));
+    const reference = record.reference;
+    if (reference) {
+        const [canvas, note] = makeTile(reconstructed ? "Target" : "METASET", true);
+        pixels(canvas, reference.frame[1]);
+        note.textContent = `${reference.name} · ${reference.frame[2].toFixed(2)}% solid`;
+    }
+    $("step").max = Math.max(0, ...tracks.filter(([name]) => selected.has(name))
+        .map(([, value]) => value.frames.at(-1)[0]));
+    update();
+}
+
+function svgNode(svg, name, attrs, text) {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    if (text !== undefined) node.textContent = text;
+    svg.append(node);
+    return node;
+}
+function graph(id, limit, value, tick) {
+    const svg = $(id);
+    svg.replaceChildren();
+    const values = tracks.flatMap(([name, track]) => selected.has(name) ? track.frames.map(value) : []);
+    const top = Math.max(0.001, limit ?? 0, ...(values.length ? values : [1])) * 1.08;
+    const maxStep = Math.max(1, Number($("step").max));
+    const x = step => 38 + 370 * step / maxStep;
+    const y = number => 129 - 115 * number / top;
+    for (let i = 0; i <= 4; i++) {
+        const label = top * i / 4;
+        svgNode(svg, "line", {x1: 38, x2: 408, y1: y(label), y2: y(label), stroke: "#ddd"});
+        svgNode(svg, "text", {x: 34, y: y(label) + 4, "text-anchor": "end", "font-size": 11}, Number(label.toFixed(2)));
+        const step = Math.round(maxStep * i / 4);
+        svgNode(svg, "text", {x: x(step), y: 144, "text-anchor": "middle", "font-size": 11}, step);
+    }
+    svgNode(svg, "path", {d: "M38 12V129H408", fill: "none", stroke: "#555"});
+    if (limit !== undefined) {
+        svgNode(svg, "line", {x1: 38, y1: y(limit), x2: 408, y2: y(limit), stroke: "#666", "stroke-dasharray": "2 3"});
+        svgNode(svg, "text", {x: 406, y: y(limit) - 4, "text-anchor": "end", "font-size": 10},
+            id === "material" ? (reconstructed ? "Target" : "METASET") : (reconstructed ? "Perfect overlap" : "Required"));
+    }
+    tracks.forEach(([name, track], index) => {
+        if (!selected.has(name)) return;
+        const series = track.frames.filter(frame => frame[0] <= tick);
+        const [colour, dash] = lines[index % lines.length];
+        const points = series.map(row => `${x(row[0])},${y(value(row))}`);
+        svgNode(svg, "polyline", {points: points.join(" "), fill: "none", stroke: colour,
+            "stroke-width": 1.6, "stroke-dasharray": dash});
+        if (points.length) {
+            const [cx, cy] = points.at(-1).split(",");
+            svgNode(svg, "circle", {cx, cy, r: 2.7, fill: "white", stroke: colour});
+        }
+    });
+}
+
+function update() {
+    const tick = Number($("step").value);
+    $("position").textContent = `${tick} / ${$("step").max}`;
+    tracks.forEach(([name, track]) => {
+        if (!selected.has(name)) return;
+        const frame = track.frames.findLast(item => item[0] <= tick) ?? track.frames[0];
+        const [canvas, note] = tiles.get(name);
+        pixels(canvas, frame[1]);
+        const status = reconstructed ? `pore IoU ${metric(frame).toFixed(3)}`
+            : randomWalk ? `Ex ${frame[3][0].toFixed(3)} · Ey ${frame[3][1].toFixed(3)} · Gxy ${frame[3][2].toFixed(3)}`
+            : `${ratio(frame).toFixed(2)}× · ${frame[4] ? "Feasible" : "Below criteria"}`;
+        const step = tick > track.frames.at(-1)[0] ? `Stopped at ${frame[0]}` : `Step ${frame[0]}`;
+        note.textContent = `${step} · ${frame[2].toFixed(2)}% solid · ${status}`;
+    });
+    const quantity = $("quantity").value;
+    $("metricTitle").textContent = reconstructed ? "Pore intersection over union (IoU)"
+        : randomWalk ? `Effective modulus ${moduli[Number(quantity)]} / Es`
+        : quantity === "minimum" ? "Minimum stiffness divided by its requirement"
+        : `${moduli[Number(quantity)]} divided by its requirement`;
+    graph("metric", randomWalk ? undefined : 1, metric, tick);
+    graph("material", record.reference?.frame[2], frame => frame[2], tick);
+}
+
+let timer = null;
+function stop() {
+    clearInterval(timer);
+    timer = null;
+    $("play").textContent = "Play";
+}
+function play() {
+    if (Number($("step").value) >= Number($("step").max)) $("step").value = 0;
+    update();
+    $("play").textContent = "Pause";
+    timer = setInterval(() => {
+        if (Number($("step").value) >= Number($("step").max)) return stop();
+        $("step").stepUp();
+        update();
+    }, 1000 / Number($("speed").value));
+}
+$("step").addEventListener("input", update);
+$("quantity").addEventListener("change", update);
+$("play").addEventListener("click", () => timer === null ? play() : stop());
+$("speed").addEventListener("change", () => { if (timer !== null) { stop(); play(); } });
+rebuild();
+</script>

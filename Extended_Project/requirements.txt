@@ -4,3 +4,4 @@ pandas
 Pillow
 safetensors
 torch>=2.6
+ipywidgets
