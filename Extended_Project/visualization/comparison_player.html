@@ -116,9 +116,17 @@ function pixels(canvas, raw) {
     }
     const binary = atob(raw);
     const image = context.createImageData(resolution, resolution);
+    const solid = i => (binary.charCodeAt(i >> 3) >> (7 - (i & 7))) & 1;
     for (let i = 0; i < resolution * resolution; i++) {
-        const shade = (binary.charCodeAt(i >> 3) >> (7 - (i & 7))) & 1 ? 0 : 255;
-        image.data.set([shade, shade, shade, 255], i * 4);
+        const x = i % resolution;
+        const row = i - x;
+        const boundary = solid(i) && [
+            row + (x + 1) % resolution, row + (x + resolution - 1) % resolution,
+            (i + resolution) % image.width ** 2,
+            (i + image.width ** 2 - resolution) % image.width ** 2,
+        ].some(j => !solid(j));
+        const colour = boundary ? [22, 135, 147] : solid(i) ? [48, 56, 63] : [255, 255, 255];
+        image.data.set([...colour, 255], i * 4);
     }
     context.putImageData(image, 0, 0);
 }

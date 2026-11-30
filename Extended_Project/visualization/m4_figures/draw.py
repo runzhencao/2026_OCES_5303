@@ -90,11 +90,12 @@ def spatial_axes(ax, shape):
     ax.set(xlim=(0, width), ylim=(height, 0), aspect="equal", xticks=[], yticks=[])
     for sp in ax.spines.values():
         sp.set_linewidth(.55)
-        sp.set_color(".43")
+        sp.set_color("#526778")
 
 
 def cell(ax, rows):
-    fill_pixels(ax, rows, "black")
+    fill_pixels(ax, rows, "#30383f")
+    pixel_boundaries(ax, rows, "#168793", .54)
     spatial_axes(ax, rows.shape)
 
 

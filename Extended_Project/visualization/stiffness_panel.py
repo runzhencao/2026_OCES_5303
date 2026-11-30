@@ -36,40 +36,32 @@ def load_panel():
     return values, selected
 
 
-def draw():
+def draw(zh=True):
     values, selected = load_panel()
-    style(True)
-    fig = plt.figure(figsize=(6.95, 2.76), layout="constrained")
-    layout = fig.add_gridspec(1, 2, width_ratios=[1.15, 1])
-    ax = fig.add_subplot(layout[0], projection="3d", proj_type="ortho")
-    plane = fig.add_subplot(layout[1])
-    ax.view_init(elev=24, azim=-58)
-    base = dict(s=8, color="#7e8892", alpha=.45, linewidths=0)
-    feature = dict(s=23, marker="o", color="#b71c1c", edgecolors="white", linewidths=.5)
-    for target, coords in ((ax, (0, 1, 2)), (plane, (0, 1))):
-        target.scatter(*[values[:, k] for k in coords], **base)
-        target.scatter(*[values[selected, k] for k in coords], **feature)
-        target.set_xlabel(r"$E_x/E_s$", labelpad=1)
-        target.set_ylabel(r"$E_y/E_s$", labelpad=1)
-        target.set_xticks([0, .5, 1])
-        target.set_yticks([0, .5, 1])
-        target.set_xlim(0, 1)
-        target.set_ylim(0, 1)
-    ax.set_zlabel(r"$G_{xy}/E_s$", labelpad=0)
-    ax.set_zticks([0, .15, .30])
-    ax.tick_params(pad=0)
-    ax.set_box_aspect((1, 1, .77), zoom=.88)
-    ax.grid(False)
-    plane.set_aspect("equal")
-    plane.spines[["top", "right"]].set_visible(False)
-    ax.set_title("三项归一化模量", pad=0)
-    plane.set_title("沿剪切模量轴投影", pad=4)
-    plane.legend(handles=[Line2D([], [], ls="", marker="o", color="#7e8892", ms=4, label="全部 245 种单胞"),
-                          Line2D([], [], ls="", marker="o", color="#b71c1c", ms=5, label="24 项设计需求")],
-                 loc="lower right", fontsize=8)
-    fig.savefig(ROOT / "figures/metaset_stiffness_panel_zh.pdf", bbox_inches="tight", pad_inches=.04)
+    style(zh)
+    fig = plt.figure(figsize=(8.2, 2.12))
+    layout = fig.add_gridspec(1, 4, width_ratios=[1.3, 1, 1, 1], left=.02, right=.99,
+                              bottom=.22, top=.93, wspace=.48)
+    axes = [fig.add_subplot(layout[0], projection="3d", proj_type="ortho")]
+    axes.extend(fig.add_subplot(layout[i]) for i in range(1, 4))
+    names = [r"$E_x/E_s$", r"$E_y/E_s$", r"$G_{xy}/E_s$"]
+    for ax, coords in zip(axes, ((0, 1, 2), (0, 1), (0, 2), (1, 2)), strict=True):
+        ax.scatter(*[values[:, k] for k in coords], s=7, color="#788999", alpha=.5, linewidths=0)
+        ax.scatter(*[values[selected, k] for k in coords], s=14, color="#ba3429", edgecolors="white", linewidths=.35)
+        ax.set_xlabel(names[coords[0]], labelpad=1)
+        ax.set_ylabel(names[coords[1]], labelpad=0)
+        ax.tick_params(labelsize=7, pad=1)
+        if len(coords) == 3:
+            ax.set_zlabel(names[2], labelpad=-2, fontsize=8)
+            ax.view_init(24, -58)
+            ax.set_box_aspect((1, 1, .77), zoom=.76)
+        else:
+            ax.set_box_aspect(1)
+            ax.spines[["top", "right"]].set_visible(False)
+    fig.savefig(ROOT / f"figures/metaset_stiffness_panel_{'zh' if zh else 'en'}.pdf", bbox_inches="tight", pad_inches=.04)
     plt.close(fig)
 
 
 if __name__ == "__main__":
     draw()
+    draw(False)

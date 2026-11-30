@@ -15,8 +15,13 @@ BASELINES = ("SIMP", "M1", "M2", "M3", "M4-64x2", "M4-64x3")
 POLICIES = (*BASELINES, "Teacher", "MedianGNN", "CNN")
 DETAIL = ("SIMP", "Teacher", "M4-64x3", "MedianGNN", "CNN")
 NAMES = dict(SIMP="SIMP", M1="历史 GNN（M1）", M2="示范 GNN（M2）", M3="反馈 GNN（M3）",
-             Teacher="八候选实算教师", MedianGNN="两层 GNN（开发集中位）", CNN="全量周期 CNN")
-NAMES.update({"M4-64x2": "两层 M4（同种子）", "M4-64x3": "三层 M4（同种子）"})
+             Teacher="八候选实算教师", MedianGNN="M4 两层 GNN（重复 C）", CNN="全量周期 CNN")
+NAMES.update({"M4-64x2": "M4 两层 GNN（重复 A）", "M4-64x3": "M4 三层 GNN（重复 A）"})
+NAMES_EN = dict(SIMP="SIMP", M1="Historical GNN (M1)", M2="Demonstration GNN (M2)",
+                M3="Feedback GNN (M3)", Teacher="Eight-candidate teacher",
+                MedianGNN="M4 two-layer GNN (fit C)", CNN="Full-data periodic CNN")
+NAMES_EN.update({"M4-64x2": "M4 two-layer GNN (fit A)",
+                 "M4-64x3": "M4 three-layer GNN (fit A)"})
 
 
 def rows(name):
@@ -88,8 +93,8 @@ def read_panel():
     return data, library, req
 
 
-def write_tables(data, library, req):
-    overall = []
+def write_tables(data, library, req, languages=("zh", "en")):
+    overall = {"zh": [], "en": []}
     for policy in POLICIES:
         r = data[policy]
         solved = [key for key, v in r.items() if v.best is not None]
@@ -98,7 +103,10 @@ def write_tables(data, library, req):
         beat_simp = sum(r[key].best < data["SIMP"][key].best for key in pair)
         last = f"{beat_simp}/{len(pair)}" if policy != "SIMP" else r"\textemdash"
         end = sum(v.end for v in r.values())
-        overall.append(f"{NAMES[policy]} & {len(solved)} & {wins} & {end} & {last}" + r"\\")
+        for language, names in (("zh", NAMES), ("en", NAMES_EN)):
+            overall[language].append(
+                f"{names[policy]} & {len(solved)} & {wins} & {end} & {last}" + r"\\"
+            )
     detail = []
     for task in sorted(req, key=req.get):
         ref = library[task]
@@ -112,7 +120,14 @@ def write_tables(data, library, req):
             else:
                 cells.append(r"\textemdash")
         detail.append(" & ".join(cells) + r"\\")
-    for name, lines in (("matched_overview_zh", overall), ("matched_tasks_zh", detail)):
+    outputs = []
+    if "zh" in languages:
+        outputs.extend((("matched_overview_zh", overall["zh"]),
+                        ("matched_tasks_zh", detail.copy())))
+    if "en" in languages:
+        outputs.extend((("matched_overview_en", overall["en"]),
+                        ("matched_tasks_en", detail.copy())))
+    for name, lines in outputs:
         lines[-1] = lines[-1].removesuffix(r"\\")
         (ROOT / f"{name}.tex").write_text("\n".join(lines) + "\n")
 
@@ -145,19 +160,34 @@ def encoder_pairs(data, library):
                   for arm in (cnn, gnn)]
         lines.append(f"{label} & {seed} & {common} & {cw} & {gw} & {ties} & "
                      + f"{excess[0]:.2f} & {excess[1]:.2f}" + r"\\")
+    lines[-1] = lines[-1].removesuffix(r"\\")
     (ROOT / "encoder_pairs_rows_zh.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def teacher_comparison(data):
+def teacher_comparison(data, languages=("zh", "en")):
     teacher = data["Teacher"]
-    counts = []
-    for method, label in (("CNN", "全量 CNN"), ("MedianGNN", "全量开发集中位 GNN")):
+    counts_zh = []
+    counts_en = []
+    labels = (
+        ("CNN", "全量 CNN", "full-data CNN"),
+        ("MedianGNN", "全量开发集中位 GNN", "full-data development-median GNN"),
+    )
+    for method, label_zh, label_en in labels:
         common, teacher_wins, model_wins, ties = paired_material(teacher, data[method])
-        counts.append(
-            f"教师与{label}共同达标的 {common} 例中，"
+        counts_zh.append(
+            f"教师与{label_zh}共同达标的 {common} 例中，"
             f"教师更轻 {teacher_wins} 次，网络更轻 {model_wins} 次，持平 {ties} 次。"
         )
-    (ROOT / "matched_teacher_pairs_zh.tex").write_text("".join(counts) + "\n", encoding="utf-8")
+        tie_text = "no tasks tied" if ties == 0 else f"{ties} tasks tied"
+        counts_en.append(
+            f"Among the {common} tasks feasible for both the teacher and the {label_en}, "
+            f"the teacher used less solid on {teacher_wins}, the network on {model_wins}, "
+            f"and {tie_text}."
+        )
+    if "zh" in languages:
+        (ROOT / "matched_teacher_pairs_zh.tex").write_text("".join(counts_zh) + "\n", encoding="utf-8")
+    if "en" in languages:
+        (ROOT / "matched_teacher_pairs_en.tex").write_text(" ".join(counts_en) + "\n", encoding="utf-8")
 
 
 def write_headline(data, library):
@@ -176,11 +206,11 @@ def write_headline(data, library):
     (ROOT / "matched_headline_zh.tex").write_text(outcome + "\n", encoding="utf-8")
 
 
-def draw(data, library):
-    style(True)
+def draw(data, library, zh=True):
+    style(zh)
     seeds = sorted({s for s, _ in data["SIMP"]})
     cmap = LinearSegmentedColormap.from_list("counts", ["#f5faff", "#91bce4", "#123d70"])
-    names = ("SIMP", "教师", "三层图网", "两层图网", "卷积网")
+    names = ("SIMP", "教师", "三层图网", "两层图网", "卷积网") if zh else ("SIMP", "Teacher", "GNN-3", "GNN-2", "CNN")
     fig, axes = plt.subplots(1, 2, figsize=(6.7, 2.85), layout="constrained")
     for ax, mode in zip(axes, ("feasible", "lighter")):
         mat = np.zeros((len(seeds), len(DETAIL)), dtype=int)
@@ -193,12 +223,12 @@ def draw(data, library):
             ax.text(j, i, str(v), ha="center", va="center", color="white" if v > 16 else "#152538", fontsize=8)
         ax.set_xticks(range(len(names)), names)
         ax.set_yticks(range(len(seeds)), list("ABCDEFGHIJ"))
-        ax.set_ylabel("共同起点")
-        ax.set_title("沿途找到合格单胞" if mode == "feasible" else "沿途合格且比库参照轻")
+        ax.set_ylabel("共同起点" if zh else "Starting cell")
+        ax.set_title(("沿途找到合格单胞" if zh else "Ever feasible") if mode == "feasible" else ("沿途合格且比库参照轻" if zh else "Lighter than library reference"))
         ax.tick_params(length=0)
         for spine in ax.spines.values():
             spine.set_visible(False)
-    fig.savefig(ROOT/"figures/matched_methods_zh.pdf", bbox_inches="tight", pad_inches=.04)
+    fig.savefig(ROOT/f"figures/matched_methods_{'zh' if zh else 'en'}.pdf", bbox_inches="tight", pad_inches=.04)
     plt.close(fig)
 
 
@@ -209,3 +239,4 @@ if __name__ == "__main__":
     encoder_pairs(data, refs)
     write_headline(data, refs)
     draw(data, refs)
+    draw(data, refs, False)

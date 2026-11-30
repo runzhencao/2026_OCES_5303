@@ -33,6 +33,13 @@ def render(inputs, output):
     stage = output / "visualization"
     shutil.copytree(PACKAGE / "visualization", stage, dirs_exist_ok=True)
     shutil.copytree(inputs / "visualization", stage, dirs_exist_ok=True)
+    panel_inputs = ("random_P100_042.npz", "matched_geometry_example.npz")
+    redraw_panels = all((inputs / "visualization/data" / name).is_file() for name in panel_inputs)
+    if not redraw_panels:
+        # Older input archives lack the selected core fields and matched masks.
+        # Use the published panels at their original vector resolution.
+        shutil.copytree(PACKAGE / "reports/figures", stage / "figures", dirs_exist_ok=True)
+        print("Using published reconstruction and matched-cell panels for this archive.")
     home = output / "render_home"
     home.mkdir(exist_ok=True)
     if (inputs / "fonts/NotoSansSC.ttf").is_file():
@@ -42,7 +49,7 @@ def render(inputs, output):
     env = dict(os.environ, HOME=str(home), MPLBACKEND="Agg", MPLCONFIGDIR=str(home / "matplotlib"))
     log_dir = output / "render_logs"
     log_dir.mkdir(exist_ok=True)
-    jobs = [(s, []) for s in SCRIPTS]
+    jobs = [(s, []) for s in SCRIPTS if redraw_panels or s != "nov30_intro_reconstruction.py"]
     missing = [name for name in MATCHED_INPUTS if not (stage / "data" / name).is_file()]
     if not missing:
         jobs.append(("matched_benchmark.py", []))
@@ -55,6 +62,7 @@ def render(inputs, output):
             raise RuntimeError(f"{script} failed; see {log.name}")
     manifest = {
         "ran": [s for s, _ in jobs],
+        "selected_geometry_panels": "redrawn from masks" if redraw_panels else "published PDF panels",
         "missing_for_matched_benchmark": missing,
         "figures": sorted(str(p.relative_to(output)) for p in (stage / "figures").glob("*.pdf")),
         "tables": sorted(str(p.relative_to(output)) for p in stage.glob("*.tex")),
