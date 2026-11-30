@@ -1,0 +1,28 @@
+{
+  "progress.json": {
+    "step": 38668,
+    "loss": 1.195285439491272
+  },
+  "seal.json": {
+    "width": 64,
+    "depth": 2,
+    "parameters": 80404,
+    "best": {
+      "step": 29733
+    },
+    "completed_updates": 39644,
+    "seconds": 437.25107849994674,
+    "seed": 6910,
+    "base_updates": 396441,
+    "updates": 39644,
+    "checks": [
+      9911,
+      19822,
+      29733,
+      39644
+    ],
+    "batch": 64,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.0001
+  }
+}

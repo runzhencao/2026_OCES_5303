@@ -1,0 +1,18 @@
+{
+  "progress.json": {
+    "epoch": 35,
+    "batch": 14881,
+    "train_loss": 0.5498735308647156,
+    "seconds": 12816.119735207874
+  },
+  "seal.json": {
+    "epochs_run": 35,
+    "best": {
+      "epoch": 23
+    },
+    "width": 76,
+    "depth": 1,
+    "parameters": 79596,
+    "seconds": 12819.381220499985
+  }
+}

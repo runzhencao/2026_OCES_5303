@@ -1,0 +1,25 @@
+{
+  "seal.json": {
+    "best_epoch": 4,
+    "best": {
+      "conditions": 9257,
+      "feasible_available": 4358,
+      "feasible_hits": 3994,
+      "topology_available": 7994,
+      "topology_hits": 7951,
+      "mean_deficit_regret": 0.01368744671344757,
+      "mean_excess_rho": 0.003026990219950676
+    },
+    "epochs_run": 16,
+    "seed": 6910,
+    "fraction_sixteenths": 4,
+    "parameters": 77644,
+    "train_conditions": 232869,
+    "dev_conditions": 9257,
+    "learning_rate": 0.0007,
+    "batch": 64,
+    "weight_decay": 0.0001,
+    "max_epochs": 60,
+    "patience": 12
+  }
+}

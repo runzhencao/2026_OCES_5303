@@ -1,0 +1,521 @@
+[
+  {
+    "id": "M1",
+    "architecture": "legacy_gnn",
+    "seal": "cases/n100_campaign_20261126/04_run/attempts/r01/q3_policy_r03/fit_m1_l0/seal.json",
+    "parameters": 72868,
+    "source": "main model table",
+    "file": "weights/M1.safetensors",
+    "sha256": "bdfaf97b15f9765c7c6c27d9a605902762b665ded7bed678cec0447cff3c07d4",
+    "bytes": 292603,
+    "selected": 9
+  },
+  {
+    "id": "M2",
+    "architecture": "legacy_gnn",
+    "seal": "cases/n100_campaign_20261126/04_run/attempts/r01/q3_policy_r03/fit_m2_l0/seal.json",
+    "parameters": 72868,
+    "source": "main model table",
+    "file": "weights/M2.safetensors",
+    "sha256": "a35fd3da2f252a4b94f61f70862f6aa71d69005b85af53a43f592416647a2dc7",
+    "bytes": 292603,
+    "selected": 13
+  },
+  {
+    "id": "M3",
+    "architecture": "legacy_gnn",
+    "seal": "cases/n100_campaign_20261126/04_run/attempts/r01/q3_policy_r03/fit_m3_l0/seal.json",
+    "parameters": 72868,
+    "source": "main model table",
+    "file": "weights/M3.safetensors",
+    "sha256": "6410b3b0ddc3ddbab8840cd35d0978e3f6ac112b2c8ce83e92f03e8880e334f8",
+    "bytes": 292603,
+    "selected": 9
+  },
+  {
+    "id": "M4 64x2",
+    "architecture": "m4_gnn",
+    "seal": "cases/m4_event_gnn/04_run/attempts/r01/fit_w64_d2_r07/seal.json",
+    "parameters": 80404,
+    "source": "main model table",
+    "file": "weights/M4_64x2.safetensors",
+    "sha256": "e2fd9de191d5ec19bd098018bd3ab0dbebe19253a8629d534de115adfe789722",
+    "bytes": 323262,
+    "selected": {
+      "epoch": 23
+    }
+  },
+  {
+    "id": "M4 64x3",
+    "architecture": "m4_gnn",
+    "seal": "cases/m4_event_gnn/04_run/attempts/r01/fit_w64_d3_r07/seal.json",
+    "parameters": 92756,
+    "source": "main model table",
+    "file": "weights/M4_64x3.safetensors",
+    "sha256": "06f3716b4e3f9a86872fae6a2f0827bb328e6a0b93c6f587dc25127cd31c425a",
+    "bytes": 372828,
+    "selected": {
+      "epoch": 23
+    }
+  },
+  {
+    "id": "M4 96x2",
+    "architecture": "m4_gnn",
+    "seal": "cases/m4_event_gnn/04_run/attempts/r01/fit_w96_d2_cuda_r01/seal.json",
+    "parameters": 128500,
+    "source": "main model table",
+    "file": "weights/M4_96x2.safetensors",
+    "sha256": "cf57025be9048bafb754f8dc2be9d888742c2c416df0a877fb002ca541f06df9",
+    "bytes": 515662,
+    "selected": {
+      "epoch": 23
+    }
+  },
+  {
+    "id": "cnn_f04_s6910",
+    "architecture": "periodic_cnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/cnn_f04_s6910/seal.json",
+    "parameters": 77644,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/cnn_f04_s6910.pt",
+    "sha256": "549b66f5710069e6c028836aaf82f7b058490bac176d78301f640aa3916c1172",
+    "bytes": 317005,
+    "selected": 4
+  },
+  {
+    "id": "gnn32x2_f04_s6910",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/gnn32x2_f04_s6910/seal.json",
+    "parameters": 44596,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/gnn32x2_f04_s6910.safetensors",
+    "sha256": "11349c28b621d7f5026fc945a578c6df0580f80387e468cfef2d17a3b112c3ea",
+    "bytes": 180028,
+    "selected": {
+      "epoch": 4
+    }
+  },
+  {
+    "id": "gnn32x2_f16_s6910",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/gnn32x2_f16_s6910/seal.json",
+    "parameters": 44596,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/gnn32x2_f16_s6910.safetensors",
+    "sha256": "3be8ea91f5acd469f1c3b5ceccf0c6efcc7767ae2ace79e8a00bffc6a69e8a8b",
+    "bytes": 180028,
+    "selected": {
+      "epoch": 34
+    }
+  },
+  {
+    "id": "gnn52x4_f04_s6910",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/gnn52x4_f04_s6910/seal.json",
+    "parameters": 81864,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/gnn52x4_f04_s6910.safetensors",
+    "sha256": "ac19b83fda74b459872570d8efa84dc11bc621757e656e84db48b97f93bdea0f",
+    "bytes": 329422,
+    "selected": {
+      "epoch": 4
+    }
+  },
+  {
+    "id": "gnn56x3_f04_s6910",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/gnn56x3_f04_s6910/seal.json",
+    "parameters": 79764,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/gnn56x3_f04_s6910.safetensors",
+    "sha256": "ba0007049a466004b5c9c3c93fd9f086832a4eb67a390a62d45412d7d67da357",
+    "bytes": 320860,
+    "selected": {
+      "epoch": 2
+    }
+  },
+  {
+    "id": "gnn56x3_f16_s6910",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/gnn56x3_f16_s6910/seal.json",
+    "parameters": 79764,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/gnn56x3_f16_s6910.safetensors",
+    "sha256": "35e467ffcd799d2cda8a291b13e1fa89dfbcdf309c7adae40a7cc6ade9b5a236",
+    "bytes": 320860,
+    "selected": {
+      "epoch": 23
+    }
+  },
+  {
+    "id": "gnn64x1_f04_s6910",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/gnn64x1_f04_s6910/seal.json",
+    "parameters": 68052,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/gnn64x1_f04_s6910.safetensors",
+    "sha256": "a4e95a5dc7099a4700d893f9ac0d19260438916dd512644876b0aa526742ba5d",
+    "bytes": 273696,
+    "selected": {
+      "epoch": 1
+    }
+  },
+  {
+    "id": "gnn64x2_f01_s6910",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/gnn64x2_f01_s6910/seal.json",
+    "parameters": 80404,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/gnn64x2_f01_s6910.safetensors",
+    "sha256": "17b331b48707cf570ae1afd464ea13b2f58f48b6fbc586d703ca375834bc9d7f",
+    "bytes": 323262,
+    "selected": {
+      "epoch": 21
+    }
+  },
+  {
+    "id": "gnn64x2_f01_s6911",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/gnn64x2_f01_s6911/seal.json",
+    "parameters": 80404,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/gnn64x2_f01_s6911.safetensors",
+    "sha256": "338f6f99726288e5c08b2bbe2711a8e99197d2c4250c7119ac7497e05ce6b31b",
+    "bytes": 323262,
+    "selected": {
+      "epoch": 18
+    }
+  },
+  {
+    "id": "gnn64x2_f01_s6912",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/gnn64x2_f01_s6912/seal.json",
+    "parameters": 80404,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/gnn64x2_f01_s6912.safetensors",
+    "sha256": "6c125ec2acb075c9aeb6bd24fa8536cf8eaf0d213912a537c0129596afd7b710",
+    "bytes": 323262,
+    "selected": {
+      "epoch": 7
+    }
+  },
+  {
+    "id": "gnn64x2_f02_s6910",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/gnn64x2_f02_s6910/seal.json",
+    "parameters": 80404,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/gnn64x2_f02_s6910.safetensors",
+    "sha256": "efa5f39b5e9087e056d7556403fa1040565b814b5bceb5dd6a22005c673f110b",
+    "bytes": 323262,
+    "selected": {
+      "epoch": 18
+    }
+  },
+  {
+    "id": "gnn64x2_f02_s6911",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/gnn64x2_f02_s6911/seal.json",
+    "parameters": 80404,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/gnn64x2_f02_s6911.safetensors",
+    "sha256": "171b956f5a8f490be0724f1944e465eb1c9ab13ad063c467534b7f654f8d6691",
+    "bytes": 323262,
+    "selected": {
+      "epoch": 4
+    }
+  },
+  {
+    "id": "gnn64x2_f02_s6912",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/gnn64x2_f02_s6912/seal.json",
+    "parameters": 80404,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/gnn64x2_f02_s6912.safetensors",
+    "sha256": "c1e2a43a6db1b6e1291140132c18ca18607d983c0fe6ed4bad9aa8114c94da8c",
+    "bytes": 323262,
+    "selected": {
+      "epoch": 3
+    }
+  },
+  {
+    "id": "gnn64x2_f04_s6910",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/gnn64x2_f04_s6910/seal.json",
+    "parameters": 80404,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/gnn64x2_f04_s6910.safetensors",
+    "sha256": "407cbcf753cb676701a6cdc6f7a0eeb326c753ede70e01fbd2d266e62eb38393",
+    "bytes": 323262,
+    "selected": {
+      "epoch": 4
+    }
+  },
+  {
+    "id": "gnn64x2_f04_s6911",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/gnn64x2_f04_s6911/seal.json",
+    "parameters": 80404,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/gnn64x2_f04_s6911.safetensors",
+    "sha256": "d9a0704171f77d41388f24ecf702e81ba686a9cb50bb2dba9a60b92715995d5a",
+    "bytes": 323262,
+    "selected": {
+      "epoch": 7
+    }
+  },
+  {
+    "id": "gnn64x2_f04_s6912",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/gnn64x2_f04_s6912/seal.json",
+    "parameters": 80404,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/gnn64x2_f04_s6912.safetensors",
+    "sha256": "b0f5843a2368ecdc35a88e77aa2d933484e099c65f60021a9e19f99748bd3b5c",
+    "bytes": 323262,
+    "selected": {
+      "epoch": 19
+    }
+  },
+  {
+    "id": "gnn64x2_f08_s6910",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/gnn64x2_f08_s6910/seal.json",
+    "parameters": 80404,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/gnn64x2_f08_s6910.safetensors",
+    "sha256": "a35e674c77492bb469b9d7f424384faa69e8295920765251efae59ee7e09f12c",
+    "bytes": 323262,
+    "selected": {
+      "epoch": 15
+    }
+  },
+  {
+    "id": "gnn64x2_f08_s6911",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/gnn64x2_f08_s6911/seal.json",
+    "parameters": 80404,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/gnn64x2_f08_s6911.safetensors",
+    "sha256": "50829907eccf2bd81daf4f0d3fa70d8fd860b7450af8d19a4757ca724f3cd29f",
+    "bytes": 323262,
+    "selected": {
+      "epoch": 29
+    }
+  },
+  {
+    "id": "gnn64x2_f08_s6912",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/gnn64x2_f08_s6912/seal.json",
+    "parameters": 80404,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/gnn64x2_f08_s6912.safetensors",
+    "sha256": "4ba2459a3e79d3bba9a719e498b5de646ebfa03a67072fb47820fa23c689bed3",
+    "bytes": 323262,
+    "selected": {
+      "epoch": 17
+    }
+  },
+  {
+    "id": "gnn64x2_f16_s6911",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/gnn64x2_f16_s6911/seal.json",
+    "parameters": 80404,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/gnn64x2_f16_s6911.safetensors",
+    "sha256": "e0f284764a712ce281a1adf852198a1e3b36214bebc3b6de064ea7121490fb2e",
+    "bytes": 323262,
+    "selected": {
+      "epoch": 9
+    }
+  },
+  {
+    "id": "gnn64x2_f16_s6912",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/gnn64x2_f16_s6912/seal.json",
+    "parameters": 80404,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/gnn64x2_f16_s6912.safetensors",
+    "sha256": "9f07c4af1e28bea9b0adf2e1f166b28f148c7c15c4d7770a973d39ada146f275",
+    "bytes": 323262,
+    "selected": {
+      "epoch": 10
+    }
+  },
+  {
+    "id": "gnn64x3_f04_s6910",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/gnn64x3_f04_s6910/seal.json",
+    "parameters": 92756,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/gnn64x3_f04_s6910.safetensors",
+    "sha256": "b638f3c4c24ad5d5ec49db685137ce0c2be6f703fc032f452d963551aece078f",
+    "bytes": 372828,
+    "selected": {
+      "epoch": 2
+    }
+  },
+  {
+    "id": "gnn64x4_f04_s6910",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/gnn64x4_f04_s6910/seal.json",
+    "parameters": 105108,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/gnn64x4_f04_s6910.safetensors",
+    "sha256": "8c9e7599e63283f49618aad0ec93b4edf16f80a03e64be0f494fea37b70c0b85",
+    "bytes": 422398,
+    "selected": {
+      "epoch": 4
+    }
+  },
+  {
+    "id": "gnn76x1_f04_s6910",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/gnn76x1_f04_s6910/seal.json",
+    "parameters": 79596,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/gnn76x1_f04_s6910.safetensors",
+    "sha256": "02cfcaff7e6358a19b67e2cf927c258239ec1034ecb176e2e148d1a0de5b7c0d",
+    "bytes": 319872,
+    "selected": {
+      "epoch": 2
+    }
+  },
+  {
+    "id": "gnn76x1_f16_s6910",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/gnn76x1_f16_s6910/seal.json",
+    "parameters": 79596,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/gnn76x1_f16_s6910.safetensors",
+    "sha256": "7ef428a1398ddee448f2abd1f94ad4a190a79223a782f972f7c55c146bfba526",
+    "bytes": 319872,
+    "selected": {
+      "epoch": 23
+    }
+  },
+  {
+    "id": "gnn96x2_f04_s6910",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/gnn96x2_f04_s6910/seal.json",
+    "parameters": 128500,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/gnn96x2_f04_s6910.safetensors",
+    "sha256": "2707618f1491ec2d24230feac5435c26946c5b9bc43a4c44dd81e91b09aca2cb",
+    "bytes": 515646,
+    "selected": {
+      "epoch": 4
+    }
+  },
+  {
+    "id": "gnn96x2_f16_s6910",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/gnn96x2_f16_s6910/seal.json",
+    "parameters": 128500,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/gnn96x2_f16_s6910.safetensors",
+    "sha256": "102cb38623773804026526b998a867a943b88a0bc9f144021dfdbf7fbb15b419",
+    "bytes": 515646,
+    "selected": {
+      "epoch": 23
+    }
+  },
+  {
+    "id": "post_P0_s6910",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/post_P0_s6910/seal.json",
+    "parameters": 80404,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/post_P0_s6910.safetensors",
+    "sha256": "3148cc5d85fbb9d5c3b241addbc902667467b3a1a93b590523fd981fbba0acee",
+    "bytes": 323262,
+    "selected": {
+      "epoch": 15
+    }
+  },
+  {
+    "id": "post_P1_s6910",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/post_P1_s6910/seal.json",
+    "parameters": 80404,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/post_P1_s6910.safetensors",
+    "sha256": "f132ee4b7396aece0686b2f8492c4bddb75cd5c5705392cdbd10f7f464dc7a43",
+    "bytes": 323262,
+    "selected": {
+      "step": 9911
+    }
+  },
+  {
+    "id": "post_P2_s6910",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/post_P2_s6910/seal.json",
+    "parameters": 80404,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/post_P2_s6910.safetensors",
+    "sha256": "1379d074da583c3c88f4f99512ea96b02349dd6684f2cba944e60f8076bb0bc0",
+    "bytes": 323262,
+    "selected": {
+      "step": 19822
+    }
+  },
+  {
+    "id": "post_P3_s6910",
+    "architecture": "m4_gnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/post_P3_s6910/seal.json",
+    "parameters": 80404,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/post_P3_s6910.safetensors",
+    "sha256": "35480872851d02676cb31735237b6b26261d04ecc0714d618af70f831aedb7d2",
+    "bytes": 323262,
+    "selected": {
+      "step": 29733
+    }
+  },
+  {
+    "id": "gnn64x2_f16_s6910",
+    "architecture": "m4_gnn",
+    "seal": "cases/m4_event_gnn/04_run/attempts/r01/fit_w64_d2_r07/seal.json",
+    "parameters": 80404,
+    "source": "scaling, capacity or feedback comparison",
+    "file": "weights/gnn64x2_f16_s6910.safetensors",
+    "sha256": "e2fd9de191d5ec19bd098018bd3ab0dbebe19253a8629d534de115adfe789722",
+    "bytes": 323262,
+    "selected": {
+      "epoch": 23
+    }
+  },
+  {
+    "id": "cnn_f16_s6910",
+    "architecture": "periodic_cnn",
+    "seal": "cases/policy_scaling_fixed240/04_run/attempts/r01/fit/cnn_f16_s6910/seal.json",
+    "parameters": 77644,
+    "source": "full-data CNN comparison",
+    "file": "weights/cnn_f16_s6910.pt",
+    "sha256": "d1b6b0d1cd7746514983a373bb9149c830f3b9660ae399f923339d6fcfd285cd",
+    "bytes": 316749,
+    "selected": 34
+  },
+  {
+    "id": "M3 primary sensitivity",
+    "architecture": "legacy_gnn",
+    "seal": "cases/n100_campaign_20261126/04_run/attempts/r01/q3_policy_r03/fit_m3_primary/seal.json",
+    "parameters": 72868,
+    "source": "recorded closed-loop comparison",
+    "file": "weights/M3_primary_sensitivity.safetensors",
+    "sha256": "26f4925e217f0d55667002b2a1ec75b29ddf67a04173df4bf46f48f2c571c12e",
+    "bytes": 292603,
+    "selected": 23
+  },
+  {
+    "id": "M3 tiered sensitivity",
+    "architecture": "legacy_gnn",
+    "seal": "cases/n100_campaign_20261126/04_run/attempts/r01/q3_policy_r03/fit_m3_tiered/seal.json",
+    "parameters": 72868,
+    "source": "recorded closed-loop comparison",
+    "file": "weights/M3_tiered_sensitivity.safetensors",
+    "sha256": "28ff9a81872e70f638f437b45eed84c5f80bb69aa08d9dea6eaa9569c1b25855",
+    "bytes": 292603,
+    "selected": 4
+  }
+]

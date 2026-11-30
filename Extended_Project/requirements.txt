@@ -1,0 +1,6 @@
+matplotlib
+numpy
+pandas
+Pillow
+safetensors
+torch>=2.6
