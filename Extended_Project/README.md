@@ -2,6 +2,8 @@
 
 [在 Colab 打开](https://colab.research.google.com/github/runzhencao/2026_OCES_5303/blob/main/Extended_Project/OCES5303_Extended_Project.ipynb) · [英文课程报告](reports/project_oces5303_21073359.pdf) · [中文对照稿](reports/project_oces5303_21073359_zh.pdf)
 
+**公开权重分析。** [在 Colab 打开权重分析](https://colab.research.google.com/github/runzhencao/2026_OCES_5303/blob/main/Extended_Project/Lattice_checkpoint_analysis.ipynb)，选择 CPU 并点击 **Runtime → Run all**。可查看六个主模型的参数量、逐层权重尺度及分布摘要。完整轨迹和 FEM 结果复现使用下方私有输入流程。
+
 ## 在 Colab 复现
 
 用能访问私有 Drive 的 Google 账号打开 Notebook。选择 **Runtime → Change runtime type → GPU**，再点 **Run all**。Notebook 默认从 `MyDrive/CALMIDE/Data/Lattice/OCES5303_Extended_Project/OCES5303_extended_inputs_v2.zip` 读取课程证据。也可以将 ZIP 上传到运行目录，或用 `OCES_INPUTS_ZIP` 指定路径。代码、权重、图表脚本从 GitHub 读取。

@@ -22,3 +22,5 @@ Assignment 1 also completed all 17 code cells in Google Colab, including fresh m
 ## Extended Project
 
 [Periodic lattice design](Extended_Project/README.md) contains the course reports, selected model weights, training records and Colab companion. The data owner supplies the evidence archive separately.
+
+[Run the public checkpoint analysis in Colab](https://colab.research.google.com/github/runzhencao/2026_OCES_5303/blob/main/Extended_Project/Lattice_checkpoint_analysis.ipynb) to inspect the six main lattice GNNs on CPU.
