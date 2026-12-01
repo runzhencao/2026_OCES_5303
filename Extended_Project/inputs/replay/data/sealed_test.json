@@ -1,0 +1,22 @@
+{
+  "model": "M4 96x2",
+  "roots": [
+    "v16_s261128009",
+    "v16_s261128010",
+    "v16_s261128017",
+    "v16_s261128030",
+    "v16_s261128032",
+    "v16_s261128033",
+    "v16_s261128034",
+    "v16_s261128043",
+    "v16_s261128076",
+    "v16_s261128096"
+  ],
+  "conditions": 9769,
+  "feasible_available": 3807,
+  "feasible_hits": 3682,
+  "topology_available": 7696,
+  "topology_hits": 7574,
+  "mean_deficit_regret": 0.019815728068351746,
+  "mean_excess_rho": 0.0028447851072996855
+}

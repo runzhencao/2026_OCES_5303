@@ -1,0 +1,5 @@
+arm,seed,training_updates_after_base,selected_update_after_base,dev_feasible_hits,dev_feasible_available,denominator,initial_feasible,ever_feasible,terminal_feasible,reference_wins,reference_ties,median_saving_pp,saving_denominator,native_unresolved
+P0,6910,0,0,4136,4358,240,0,238,217,18,0,-8.23,238,0
+P1,6910,39644,9911,3924,4358,240,0,235,183,14,0,-7.4,235,0
+P2,6910,39644,19822,3952,4358,240,0,237,186,26,0,-7.85,237,1
+P3,6910,39644,29733,3891,4358,240,0,234,165,23,1,-6.49,234,1

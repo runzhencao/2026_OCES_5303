@@ -21,6 +21,6 @@ Assignment 1 also completed all 17 code cells in Google Colab, including fresh m
 
 ## Extended Project
 
-[Periodic lattice design](Extended_Project/README.md) contains the course reports, selected model weights, training records and Colab companion. The data owner supplies the evidence archive separately.
+[Periodic lattice design](Extended_Project/README.md) contains the course reports, all 41 report checkpoints, training records and Colab companion. The [reproduction inputs](Extended_Project/inputs/) include encoded candidate menus and the 240 matched trajectory comparisons. Both project notebooks run from GitHub without Drive.
 
-[Run the public checkpoint analysis in Colab](https://colab.research.google.com/github/runzhencao/2026_OCES_5303/blob/main/Extended_Project/Lattice_checkpoint_analysis.ipynb) to inspect all 41 published GNN and CNN checkpoints on GPU and generate playable MP4s for two recorded designs across six methods. Select a GPU and run all cells. [Preview the R068 trajectory](Extended_Project/replays/R068_M4_64x3.gif).
+[Run the public checkpoint analysis in Colab](https://colab.research.google.com/github/runzhencao/2026_OCES_5303/blob/main/Extended_Project/Lattice_checkpoint_analysis.ipynb) to inspect all 41 published GNN and CNN checkpoints on GPU, score recorded candidate menus and generate playable MP4s for two recorded designs across six methods. Select a GPU and run all cells. [Preview the R068 trajectory](Extended_Project/replays/R068_M4_64x3.gif).

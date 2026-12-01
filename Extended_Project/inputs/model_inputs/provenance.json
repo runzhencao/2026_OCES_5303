@@ -1,0 +1,6 @@
+{
+  "legacy_development_group": "q3_root_049:nominal:balanced:teacher:001",
+  "m4_cnn_development_shard": "v16_s261128008",
+  "m4_cnn_development_record": 32906,
+  "scope": "Archived real candidate inputs; this is an inference portability check, not the full held-out benchmark."
+}
