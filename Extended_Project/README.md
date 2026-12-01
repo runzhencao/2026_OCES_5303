@@ -2,7 +2,9 @@
 
 [在 Colab 打开](https://colab.research.google.com/github/runzhencao/2026_OCES_5303/blob/main/Extended_Project/OCES5303_Extended_Project.ipynb) · [英文课程报告](reports/project_oces5303_21073359.pdf) · [中文对照稿](reports/project_oces5303_21073359_zh.pdf)
 
-**公开权重分析。** [在 Colab 打开权重分析](https://colab.research.google.com/github/runzhencao/2026_OCES_5303/blob/main/Extended_Project/Lattice_checkpoint_analysis.ipynb)，选择 CPU 并点击 **Runtime → Run all**。可查看六个主模型的参数量、逐层权重尺度及分布摘要。完整轨迹和 FEM 结果复现使用下方私有输入流程。
+**公开权重分析。** [在 Colab 打开权重分析](https://colab.research.google.com/github/runzhencao/2026_OCES_5303/blob/main/Extended_Project/Lattice_checkpoint_analysis.ipynb)，选择 GPU 并点击 **Runtime → Run all**。Notebook 从同一 GitHub 版本加载清单中全部 41 个 GNN 与 CNN 检查点，在选定设备上计算参数量、逐层均方根和最大绝对值，显示实际设备及 Git 提交。
+
+**晶格动态演示。** 在最后一个单元选择 R035 或 R068，以及 M1、M2、M3、M4 两层、M4 三层或 SIMP，再运行该单元生成 MP4。播放器可暂停和拖动时间轴。12 条回放共 384 帧，逐步显示实体面积率、最低归一化刚度和可行性。[R035 三层 GNN 动图](replays/R035_M4_64x3.gif) · [R068 三层 GNN 动图](replays/R068_M4_64x3.gif)。完整轨迹和 FEM 结果复现使用下方私有输入流程。
 
 ## 在 Colab 复现
 
