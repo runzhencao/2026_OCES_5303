@@ -21,7 +21,7 @@ Assignment 1 also completed all 17 code cells in Google Colab, including fresh m
 
 ## Extended Project
 
-[Run the report companion in Colab](https://colab.research.google.com/github/runzhencao/2026_OCES_5303/blob/main/Extended_Project/OCES5303_Extended_Project.ipynb). Follow the English report in order. Sections 2–4 cover the unit cell, the training examples and inference with the released networks. Sections 5.1–5.8 reproduce the reported comparisons from published records, including METASET retrieval, paired design outcomes and trajectory animations. Section 5.3 also runs a fresh GPU SIMP optimization for R068 or R035. The original neural training corpus is archived separately.
+[Run the report companion in Colab](https://colab.research.google.com/github/runzhencao/2026_OCES_5303/blob/main/Extended_Project/OCES5303_Extended_Project.ipynb). Follow the English report in order. Sections 2–4 cover the unit cell, the training examples and inference with the released networks. Sections 5.1–5.8 reproduce the reported comparisons from published records, including METASET retrieval, paired design outcomes and trajectory animations. Section 5.3 also runs a fresh SIMP optimization for R068 or R035. The original neural training corpus is archived separately.
 
 [Periodic lattice design](Extended_Project/README.md) contains the course reports, all 41 report checkpoints, training records and Colab companion. The [reproduction inputs](Extended_Project/inputs/) include encoded candidate menus and the 240 matched trajectory comparisons. The single project notebook loads these files from GitHub. Section 4 includes per-layer weight analysis and forward inference, and Section 5 follows the eight results subsections of the report.
 

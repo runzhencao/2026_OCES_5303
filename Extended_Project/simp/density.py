@@ -1,8 +1,10 @@
-"""CUDA port of the original density-filtered periodic SIMP update."""
+"""Device-aware implementation of the original density-filtered periodic SIMP update."""
 from math import ceil, hypot, isfinite
 
 import numpy as np
 import torch
+
+from . import select_device
 
 
 def filter_stencil(radius):
@@ -39,13 +41,16 @@ def energy_moduli(strain, fraction, matrix):
     return torch.stack(values)
 
 
-def designs(initial, requirements, *, steps=96):
-    import cupy as cp
-    from .ac_energy_gcr import material_matrix, solve
-    from .ac_energy_pcg import solve as solve_pcg
-
-    if not torch.cuda.is_available() or not cp.cuda.runtime.getDeviceCount():
-        raise RuntimeError("SIMP requires CUDA for both density differentiation and Q4 equilibrium")
+def designs(initial, requirements, *, steps=96, device=None):
+    device = select_device(device)
+    if device.type == "cuda":
+        import cupy as cp
+        from .ac_energy_gcr import material_matrix, solve
+        from .ac_energy_pcg import solve as solve_pcg
+        matrix = torch.from_dlpack(material_matrix())
+    else:
+        from .periodic_q4 import equilibrium, material_matrix
+        matrix = torch.as_tensor(material_matrix(), dtype=torch.float32, device=device)
     if (
         initial.shape != (100, 100)
         or initial.dtype != np.float32
@@ -57,22 +62,25 @@ def designs(initial, requirements, *, steps=96):
         raise ValueError("SIMP requires three positive stiffness limits and a positive step count")
 
     stencil = filter_stencil(2)
-    matrix = torch.from_dlpack(material_matrix())
-    required = torch.as_tensor(req, device="cuda:0")
-    density = torch.as_tensor(initial, device="cuda:0")
+    required = torch.as_tensor(req, device=device)
+    density = torch.as_tensor(initial, device=device)
     dual = torch.zeros_like(required)
     for step in range(1, steps + 1):
         physical = periodic_filter(density, stencil)
         fraction = (physical**3)[None]
-        try:
-            fields, _, residual = solve(cp.from_dlpack(fraction), spectral_displacement=True)
-        except ArithmeticError as exc:
-            if "stagnat" not in str(exc).lower():
-                raise
-            fields, _, residual = solve_pcg(cp.from_dlpack(fraction), spectral_displacement=True)
+        if device.type == "cuda":
+            try:
+                fields, _, residual = solve(cp.from_dlpack(fraction), spectral_displacement=True)
+            except ArithmeticError as exc:
+                if "stagnat" not in str(exc).lower():
+                    raise
+                fields, _, residual = solve_pcg(cp.from_dlpack(fraction), spectral_displacement=True)
+            strain = torch.from_dlpack(fields["quadrature_strain"])
+        else:
+            field, residual = equilibrium(fraction[0].detach().cpu().numpy())
+            strain = torch.as_tensor(field, device=device)
         if not isfinite(residual) or residual > 1e-5:
             raise ArithmeticError(f"SIMP equilibrium residual outside tolerance: {residual}")
-        strain = torch.from_dlpack(fields["quadrature_strain"])
         moduli = energy_moduli(strain, fraction, matrix)
         if not (torch.isfinite(moduli) & (moduli > 0)).all().item():
             raise ArithmeticError("SIMP continuous moduli are invalid")

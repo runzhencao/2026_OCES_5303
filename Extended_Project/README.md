@@ -1,10 +1,10 @@
 # Designing lightweight, load-bearing lattices with graph and convolutional neural networks
 
-[Run the report companion in Colab](https://colab.research.google.com/github/runzhencao/2026_OCES_5303/blob/main/Extended_Project/OCES5303_Extended_Project.ipynb). Follow the English report in order. Sections 2–4 cover the unit cell, the training examples and inference with the released networks. Sections 5.1–5.8 reproduce the reported comparisons from published records, including METASET retrieval, paired design outcomes and trajectory animations. Section 5.3 also runs a fresh GPU SIMP optimization for R068 or R035. The original neural training corpus is archived separately.
+[Run the report companion in Colab](https://colab.research.google.com/github/runzhencao/2026_OCES_5303/blob/main/Extended_Project/OCES5303_Extended_Project.ipynb). Follow the English report in order. Sections 2–4 cover the unit cell, the training examples and inference with the released networks. Sections 5.1–5.8 reproduce the reported comparisons from published records, including METASET retrieval, paired design outcomes and trajectory animations. Section 5.3 also runs a fresh SIMP optimization for R068 or R035. The original neural training corpus is archived separately.
 
 [在 Colab 打开](https://colab.research.google.com/github/runzhencao/2026_OCES_5303/blob/main/Extended_Project/OCES5303_Extended_Project.ipynb) · [英文课程报告](reports/project_oces5303_21073359.pdf) · [中文对照稿](reports/project_oces5303_21073359_zh.pdf)
 
-**Colab walkthrough (English).** Select a GPU runtime and choose **Run all**. Section 4 includes checkpoint analysis. Section 5.4 includes both six-method trajectory videos and the interactive player.
+**Colab walkthrough (English).** Choose **Run all** on a GPU or CPU runtime. Section 4 includes checkpoint analysis. Section 5.4 includes both six-method trajectory videos and the interactive player.
 
 **R068 · Successful lightweight design (start 261128105).** The lightest feasible three-layer M4 cell uses 59.38% solid, compared with 60.21% for SIMP and 70.08% for the lightest eligible METASET cell. [Watch R068](replays/R068_lattice_rollout.mp4).
 
@@ -14,9 +14,9 @@
 
 ## 在 Colab 复现
 
-打开页首的完整 Notebook。选择 **Runtime → Change runtime type → GPU**，再点 **Run all**。Notebook 直接使用同一 GitHub 版本中的[课程复现数据](inputs/)、权重和脚本。已有本地 ZIP 的用户仍可用 `OCES_INPUTS_ZIP` 指定路径。
+打开页首的完整 Notebook。点击 **Runtime → Run all**。Notebook 直接使用同一 GitHub 版本中的[课程复现数据](inputs/)、权重和脚本。已有本地 ZIP 的用户仍可用 `OCES_INPUTS_ZIP` 指定路径。
 
-Colab 推理把参数和候选张量都放在 CUDA 上，并记录实际设备。绘图用已通过 FEM 验证的几何和模量，使用冻结权重在原候选输入上推理。本地运行用 [依赖清单](requirements.txt) 和 FFmpeg，默认以 CPU 做复核。
+推理和 SIMP 密度更新自动使用 CUDA、Apple Metal 或 CPU。CUDA 使用 CuPy 求解周期有限元；Apple Metal 和 CPU 使用 SciPy 在 CPU 上求解同一周期 Q4 平衡方程。绘图用已通过 FEM 验证的几何和模量，使用冻结权重在原候选输入上推理。本地运行用 [依赖清单](requirements.txt) 和 FFmpeg。
 
 ## 在同一 Notebook 横向比较
 

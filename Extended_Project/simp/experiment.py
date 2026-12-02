@@ -1,6 +1,7 @@
 """Run the reported SIMP stopping rule on a fresh sequence of binary designs."""
 import numpy as np
 
+from . import select_device
 from .topology import _components
 
 
@@ -12,12 +13,14 @@ def rank(row):
     return (1, row["winding"], -row["components"], -row["deficit"])
 
 
-def run(initial, limits, max_steps=96):
+def run(initial, limits, max_steps=96, *, device=None):
     from .binary_q4 import solve
     from .density import designs
 
+    device = select_device(device)
+
     def evaluate(step, mask):
-        mechanics = solve(mask)
+        mechanics = solve(mask, device=device)
         components = _components(mask, periodic=True)
         connected = len(components) == 1 and components[0]["spans_periodic_plane"]
         moduli = np.asarray(mechanics["moduli"], dtype=np.float32)
@@ -41,7 +44,7 @@ def run(initial, limits, max_steps=96):
     rows = [evaluate(0, current)]
     masks = [current]
     best, stale = rank(rows[0]), 0
-    for step, mask, _ in designs(initial, limits, steps=max_steps):
+    for step, mask, _ in designs(initial, limits, steps=max_steps, device=device):
         row = evaluate(step, mask)
         rows.append(row)
         masks.append(mask)
