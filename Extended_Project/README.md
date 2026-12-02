@@ -2,11 +2,15 @@
 
 [在 Colab 打开](https://colab.research.google.com/github/runzhencao/2026_OCES_5303/blob/main/Extended_Project/OCES5303_Extended_Project.ipynb) · [英文课程报告](reports/project_oces5303_21073359.pdf) · [中文对照稿](reports/project_oces5303_21073359_zh.pdf)
 
-**Colab walkthrough (English).** Select a GPU runtime and choose **Run all**. The full notebook ends with two six-method trajectory videos. [Featured replay: R068](replays/R068_lattice_rollout.mp4) · [Failure example: R035](replays/R035_lattice_rollout.mp4). On R068 (start 261128105), the best feasible solid fractions are 59.38% for the three-layer M4 and 60.21% for SIMP, compared with 70.08% for METASET S100_006.
+**Colab walkthrough (English).** Select a GPU runtime and choose **Run all**. The full notebook ends with two six-method trajectory videos.
+
+**R068 · Successful lightweight design (start 261128105).** The lightest feasible three-layer M4 cell uses 59.38% solid, compared with 60.21% for SIMP and 70.08% for the lightest eligible METASET cell. [Watch R068](replays/R068_lattice_rollout.mp4).
+
+**R035 · Failure to save material (start 261128100).** The three-layer M4 meets the stiffness limits, but its lightest feasible cell uses 86.95% solid against 70.88% for METASET. It finishes at 99.20% solid. SIMP never reaches feasibility. [Watch R035](replays/R035_lattice_rollout.mp4).
 
 **公开权重分析。** [在 Colab 打开权重分析](https://colab.research.google.com/github/runzhencao/2026_OCES_5303/blob/main/Extended_Project/Lattice_checkpoint_analysis.ipynb)，选择 GPU 并点击 **Runtime → Run all**。Notebook 从同一 GitHub 版本加载清单中全部 41 个 GNN 与 CNN 检查点，在选定设备上计算参数量、逐层均方根和最大绝对值，显示实际设备及 Git 提交，并对每个检查点在对应架构的真实候选菜单上运行前向推理。
 
-**晶格动态演示。** 在最后一个单元选择 R035 或 R068，以及 M1、M2、M3、M4 两层、M4 三层或 SIMP，再运行该单元生成 MP4。播放器可暂停和拖动时间轴。12 条回放共 384 帧，逐步显示实体面积率、最低归一化刚度和可行性。[R035 三层 GNN 动图](replays/R035_M4_64x3.gif) · [R068 三层 GNN 动图](replays/R068_M4_64x3.gif)。完整 Notebook 还可在 240 个配对任务间切换。
+**晶格动态演示。** 在最后一个单元先选 R068 成功案例，再选 R035 节材失败案例，以及 M1、M2、M3、M4 两层、M4 三层或 SIMP，再运行该单元生成 MP4。播放器可暂停和拖动时间轴。12 条回放共 384 帧，逐步显示实体面积率、最低归一化刚度和可行性。[R068 成功案例](replays/R068_M4_64x3.gif) · [R035 失败案例](replays/R035_M4_64x3.gif)。完整 Notebook 还可在 240 个配对任务间切换。
 
 ## 在 Colab 复现
 
@@ -20,7 +24,7 @@ Colab 推理把参数和候选张量都放在 CUDA 上，并记录实际设备�
 - **孔隙重建与随机演化。** 报告图 5 展示 P100-042 从 16 核随机初态到第 70 步的成功重建，橙线区分相邻核。历史回放 S100-007 显示目标与 20 张按记录顺序接受的几何，指标为孔隙交并比。随机演化按种子比较 16、32、64 核，并展示记录到的力学读数。各核数的初始几何各自独立，这组演化属于探索记录，和固定需求的 240 例分开。
 - **教师与成本。** 教师在 240 例中均曾达标，133 例终态达标，60 例沿途最轻合格解严格轻于同题 METASET。图中横轴记录设计步。教师每步可评估八个候选，不同方法的同步播放不代表相等的 FEM 工作量。
 
-输出在 `oces5303_extended_results`，包含正文图表、扩展配对表和热图、R035 与 R068 的原版 MP4，以及 checkpoint 推理清单。图面使用报告的英文标签和 Times New Roman 优先字体，浏览器缺少该字体时使用本机可用的 serif 字体。训练记录集中在一份 [结构化训练记录](reports/training_records.json)，选轮和文件校验见 [权重清单](weights/manifest.json)。
+输出在 `oces5303_extended_results`，包含正文图表、扩展配对表和热图、R068 与 R035 的原版 MP4，以及 checkpoint 推理清单。图面使用报告的英文标签和 Times New Roman 优先字体，浏览器缺少该字体时使用本机可用的 serif 字体。训练记录集中在一份 [结构化训练记录](reports/training_records.json)，选轮和文件校验见 [权重清单](weights/manifest.json)。
 
 ## 研究问题与模型
 

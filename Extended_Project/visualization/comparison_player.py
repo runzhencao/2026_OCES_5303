@@ -78,7 +78,10 @@ def display_player(inputs):
     import ipywidgets as widgets
 
     index = cases(inputs)
-    tasks = sorted({key.split("_")[0] for key in index})
+    featured_tasks = {"R068": "Successful lightweight design", "R035": "Failure to save material"}
+    other_tasks = sorted({key.split("_")[0] for key in index} - featured_tasks.keys())
+    tasks = [(f"{key} · {label}", key) for key, label in featured_tasks.items()]
+    tasks.extend((key, key) for key in other_tasks)
     random_files = sorted((inputs / "visualization/comparisons").glob("random_*.json.gz"))
     random_options = [(f"Exploratory random walk · {item.name.split('_')[1].split('.')[0]}",
                        item.name) for item in random_files]
