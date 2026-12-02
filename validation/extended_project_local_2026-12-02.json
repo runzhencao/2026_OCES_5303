@@ -1,0 +1,22 @@
+{
+  "notebook": "Extended_Project/OCES5303_Extended_Project.ipynb",
+  "environment": "Local macOS, Apple M2 Pro",
+  "completed_code_cells": 32,
+  "checkpoints_evaluated_on_mps": 41,
+  "periodic_equilibrium": "SciPy on CPU",
+  "simp_cases": {
+    "R068": {
+      "density_update_device": "mps",
+      "last_step": 35,
+      "first_feasible_step": 23,
+      "lightest_feasible_solid_percent": 60.21
+    },
+    "R035": {
+      "density_update_device": "cpu",
+      "last_step": 20,
+      "first_feasible_step": null,
+      "lightest_feasible_solid_percent": null
+    }
+  },
+  "hosted_colab_execution": "unverified"
+}
