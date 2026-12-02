@@ -1,18 +1,16 @@
 # Designing lightweight, load-bearing lattices with graph and convolutional neural networks
 
-[Run the report companion in Colab](https://colab.research.google.com/github/runzhencao/2026_OCES_5303/blob/main/Extended_Project/OCES5303_Extended_Project.ipynb). Retrieve the lightest qualifying METASET cell for each demand, score edits with GNNs and CNNs, reproduce the 240-task comparison in Table 7, and run a fresh GPU SIMP optimization from the R068 or R035 starting density.
+[Run the report companion in Colab](https://colab.research.google.com/github/runzhencao/2026_OCES_5303/blob/main/Extended_Project/OCES5303_Extended_Project.ipynb). Follow the English report in order. Sections 2–4 cover the unit cell, the training examples and inference with the released networks. Sections 5.1–5.8 reproduce the reported comparisons from published records, including METASET retrieval, paired design outcomes and trajectory animations. Section 5.3 also runs a fresh GPU SIMP optimization for R068 or R035. The original neural training corpus is archived separately.
 
 [在 Colab 打开](https://colab.research.google.com/github/runzhencao/2026_OCES_5303/blob/main/Extended_Project/OCES5303_Extended_Project.ipynb) · [英文课程报告](reports/project_oces5303_21073359.pdf) · [中文对照稿](reports/project_oces5303_21073359_zh.pdf)
 
-**Colab walkthrough (English).** Select a GPU runtime and choose **Run all**. The full notebook ends with two six-method trajectory videos.
+**Colab walkthrough (English).** Select a GPU runtime and choose **Run all**. Section 4 includes checkpoint analysis. Section 5.4 includes both six-method trajectory videos and the interactive player.
 
 **R068 · Successful lightweight design (start 261128105).** The lightest feasible three-layer M4 cell uses 59.38% solid, compared with 60.21% for SIMP and 70.08% for the lightest eligible METASET cell. [Watch R068](replays/R068_lattice_rollout.mp4).
 
 **R035 · Failure to save material (start 261128100).** The three-layer M4 meets the stiffness limits, but its lightest feasible cell uses 86.95% solid against 70.88% for METASET. It finishes at 99.20% solid. SIMP never reaches feasibility. [Watch R035](replays/R035_lattice_rollout.mp4).
 
-**公开权重分析。** [在 Colab 打开权重分析](https://colab.research.google.com/github/runzhencao/2026_OCES_5303/blob/main/Extended_Project/Lattice_checkpoint_analysis.ipynb)，选择 GPU 并点击 **Runtime → Run all**。Notebook 从同一 GitHub 版本加载清单中全部 41 个 GNN 与 CNN 检查点，在选定设备上计算参数量、逐层均方根和最大绝对值，显示实际设备及 Git 提交，并对每个检查点在对应架构的真实候选菜单上运行前向推理。
-
-**晶格动态演示。** 在最后一个单元先选 R068 成功案例，再选 R035 节材失败案例，以及 M1、M2、M3、M4 两层、M4 三层或 SIMP，再运行该单元生成 MP4。播放器可暂停和拖动时间轴。12 条回放共 384 帧，逐步显示实体面积率、最低归一化刚度和可行性。[R068 成功案例](replays/R068_M4_64x3.gif) · [R035 失败案例](replays/R035_M4_64x3.gif)。完整 Notebook 还可在 240 个配对任务间切换。
+**晶格动态演示。** 在第 5.4 节的 MP4 单元先选 R068 成功案例，再选 R035 节材失败案例，以及 M1、M2、M3、M4 两层、M4 三层或 SIMP，再运行该单元生成 MP4。播放器可暂停和拖动时间轴。12 条回放共 384 帧，逐步显示实体面积率、最低归一化刚度和可行性。[R068 成功案例](replays/R068_M4_64x3.gif) · [R035 失败案例](replays/R035_M4_64x3.gif)。完整 Notebook 还可在 240 个配对任务间切换。
 
 ## 在 Colab 复现
 
