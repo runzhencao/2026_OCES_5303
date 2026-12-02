@@ -2,7 +2,7 @@
 
 [在 Colab 打开](https://colab.research.google.com/github/runzhencao/2026_OCES_5303/blob/main/Extended_Project/OCES5303_Extended_Project.ipynb) · [英文课程报告](reports/project_oces5303_21073359.pdf) · [中文对照稿](reports/project_oces5303_21073359_zh.pdf)
 
-**Colab walkthrough (English).** Select a GPU runtime and choose **Run all**. The full notebook ends with two six-method trajectory videos. [Watch R035](replays/R035_lattice_rollout.mp4) · [Watch R068](replays/R068_lattice_rollout.mp4).
+**Colab walkthrough (English).** Select a GPU runtime and choose **Run all**. The full notebook ends with two six-method trajectory videos. [Featured replay: R068](replays/R068_lattice_rollout.mp4) · [Failure example: R035](replays/R035_lattice_rollout.mp4). On R068 (start 261128105), the best feasible solid fractions are 59.38% for the three-layer M4 and 60.21% for SIMP, compared with 70.08% for METASET S100_006.
 
 **公开权重分析。** [在 Colab 打开权重分析](https://colab.research.google.com/github/runzhencao/2026_OCES_5303/blob/main/Extended_Project/Lattice_checkpoint_analysis.ipynb)，选择 GPU 并点击 **Runtime → Run all**。Notebook 从同一 GitHub 版本加载清单中全部 41 个 GNN 与 CNN 检查点，在选定设备上计算参数量、逐层均方根和最大绝对值，显示实际设备及 Git 提交，并对每个检查点在对应架构的真实候选菜单上运行前向推理。
 

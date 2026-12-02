@@ -85,7 +85,7 @@ def display_player(inputs):
     mode = widgets.Dropdown(options=[("Matched stiffness benchmark", "matched"),
                                      ("Recorded pore reconstruction", "reconstruction"), *random_options],
                             description="Study", layout=widgets.Layout(width="305px"))
-    task = widgets.Dropdown(options=tasks, value="R035", description="Demand")
+    task = widgets.Dropdown(options=tasks, value="R068", description="Demand")
     seed = widgets.Dropdown(description="Start")
     output = widgets.Output()
 
