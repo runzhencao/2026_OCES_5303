@@ -2,6 +2,8 @@
 
 [在 Colab 打开](https://colab.research.google.com/github/runzhencao/2026_OCES_5303/blob/main/Extended_Project/OCES5303_Extended_Project.ipynb) · [英文课程报告](reports/project_oces5303_21073359.pdf) · [中文对照稿](reports/project_oces5303_21073359_zh.pdf)
 
+**Colab walkthrough (English).** Select a GPU runtime and choose **Run all**. The full notebook ends with two six-method trajectory videos. [Watch R035](replays/R035_lattice_rollout.mp4) · [Watch R068](replays/R068_lattice_rollout.mp4).
+
 **公开权重分析。** [在 Colab 打开权重分析](https://colab.research.google.com/github/runzhencao/2026_OCES_5303/blob/main/Extended_Project/Lattice_checkpoint_analysis.ipynb)，选择 GPU 并点击 **Runtime → Run all**。Notebook 从同一 GitHub 版本加载清单中全部 41 个 GNN 与 CNN 检查点，在选定设备上计算参数量、逐层均方根和最大绝对值，显示实际设备及 Git 提交，并对每个检查点在对应架构的真实候选菜单上运行前向推理。
 
 **晶格动态演示。** 在最后一个单元选择 R035 或 R068，以及 M1、M2、M3、M4 两层、M4 三层或 SIMP，再运行该单元生成 MP4。播放器可暂停和拖动时间轴。12 条回放共 384 帧，逐步显示实体面积率、最低归一化刚度和可行性。[R035 三层 GNN 动图](replays/R035_M4_64x3.gif) · [R068 三层 GNN 动图](replays/R068_M4_64x3.gif)。完整 Notebook 还可在 240 个配对任务间切换。
@@ -269,4 +271,4 @@ R068 第 31、32 步的 FEM 残差都在上述范围内，刚度判断却从达�
 | 固定架构的训练量与首批后训练 | `cases/policy_scaling_fixed240/00_input/r01/{curriculum,fixed240,volume_jobs,feedback,post_jobs_r02}.json` 给出数据组、面板、复用权重与运行映射。各配置的 `04_run/attempts/r01/test/<配置>/scorecard.json` 保存逐题终态；全量种子 6910 使用同协议历史两层 M4 的逐轨迹表。 |
 | Q1、Q2 和历史单步穷举 | `doc/internal_reviews/project_reviews/compute_data_model_inventory_20261128/` 的总表、Q1 逐目标表及 Free Voronoi 配对明细。Q1 弛豫设置与 50² 比较量的生成见 `cases/q1_unmatched_evolution/00_input/relaxed_low50_r01/{roster.json,q1_random_gain.py,q1_periodic_gain.py}`。同形分区和两动作阈值翻转分别见既有课程资料 `q2_section.tex` 与 `q3_dataset_training.tex`。 |
 
-原始几何参照由 Chan、Ahmed、Wang 和 Chen 发表。CDES 应用和原始数值记录来自 Biaosheng Luo、Runzhen Cao 和 Xu Wang 的 MECH 6910Y 团队项目。Runzhen Cao 为 OCES 5303 整理条件标签、四代权重的配对比较与代表轨迹分析。GitHub 同时提供配对结果、几何、代表候选输入、Notebook、脚本与权重。与课程交付相配套的 ZIP 可在无原生仓库的环境打开；课程规定的 Canvas 交件为英文 PDF。[METASET 原作者数据](https://github.com/lychan110/metaset)
+原始几何参照由 Chan、Ahmed、Wang 和 Chen 发表。CDES 应用和原始数值记录由 Biaosheng Luo、Runzhen Cao 和 Xu Wang 共同提供。Runzhen Cao 为 OCES 5303 整理条件标签、四代权重的配对比较与代表轨迹分析。GitHub 同时提供配对结果、几何、代表候选输入、Notebook、脚本与权重。与课程交付相配套的 ZIP 可在无原生仓库的环境打开；课程规定的 Canvas 交件为英文 PDF。[METASET 原作者数据](https://github.com/lychan110/metaset)
