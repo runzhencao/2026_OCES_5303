@@ -74,7 +74,7 @@ def matched_summary(inputs):
 
 
 def display_player(inputs):
-    from IPython.display import HTML, display
+    from IPython.display import display
     import ipywidgets as widgets
 
     index = cases(inputs)
@@ -90,21 +90,19 @@ def display_player(inputs):
                             description="Study", layout=widgets.Layout(width="305px"))
     task = widgets.Dropdown(options=tasks, value="R068", description="Demand")
     seed = widgets.Dropdown(description="Start")
-    output = widgets.Output()
+    output = widgets.HTML()
 
     def draw(*_):
         task.disabled = seed.disabled = mode.value != "matched"
         if mode.value == "matched" and seed.value is None:
             return
-        with output:
-            output.clear_output(wait=True)
-            if mode.value == "matched":
-                record = comparison(inputs, f"{task.value}_{seed.value}.json.gz")
-            elif mode.value == "reconstruction":
-                record = reconstruction(inputs)
-            else:
-                record = comparison(inputs, mode.value)
-            display(HTML(frame_html(record)))
+        if mode.value == "matched":
+            record = comparison(inputs, f"{task.value}_{seed.value}.json.gz")
+        elif mode.value == "reconstruction":
+            record = reconstruction(inputs)
+        else:
+            record = comparison(inputs, mode.value)
+        output.value = frame_html(record)
 
     def update_starts(*_):
         options = [key.removesuffix(".json.gz").split("_")[1] for key in index

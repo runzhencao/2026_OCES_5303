@@ -1,4 +1,6 @@
-# OCES 5303 Extended Project · 周期晶格设计
+# Designing lightweight, load-bearing lattices with graph and convolutional neural networks
+
+[Run the report companion in Colab](https://colab.research.google.com/github/runzhencao/2026_OCES_5303/blob/main/Extended_Project/OCES5303_Extended_Project.ipynb). Retrieve the lightest qualifying METASET cell for each demand, score edits with GNNs and CNNs, reproduce the 240-task comparison in Table 7, and run a fresh GPU SIMP optimization from the R068 or R035 starting density.
 
 [在 Colab 打开](https://colab.research.google.com/github/runzhencao/2026_OCES_5303/blob/main/Extended_Project/OCES5303_Extended_Project.ipynb) · [英文课程报告](reports/project_oces5303_21073359.pdf) · [中文对照稿](reports/project_oces5303_21073359_zh.pdf)
 
