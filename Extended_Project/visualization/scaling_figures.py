@@ -53,7 +53,7 @@ def draw(rows, zh):
     handles.append(Line2D([], [], lw=2.15, color="#252525", marker="D", markersize=3.2))
     fig.text(.5, .108, tr(zh, "Training menus (logarithmic axis)", "训练候选组数（对数坐标）"),
              ha="center", fontsize=9)
-    labels = [tr(zh, f"Seed {seed}", f"训练种子 {seed}") for seed in seeds]
+    labels = [tr(zh, f"Training seed {seed}", f"训练种子 {seed}") for seed in seeds]
     labels.append(tr(zh, "Three-seed mean", "三次训练均值"))
     fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(.52, .007), ncol=4,
                columnspacing=1.1, handlelength=2.35)

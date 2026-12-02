@@ -15,13 +15,13 @@ BASELINES = ("SIMP", "M1", "M2", "M3", "M4-64x2", "M4-64x3")
 POLICIES = (*BASELINES, "Teacher", "MedianGNN", "CNN")
 DETAIL = ("SIMP", "Teacher", "M4-64x3", "MedianGNN", "CNN")
 NAMES = dict(SIMP="SIMP", M1="历史 GNN（M1）", M2="示范 GNN（M2）", M3="反馈 GNN（M3）",
-             Teacher="八候选实算教师", MedianGNN="M4 两层 GNN（重复 C）", CNN="全量周期 CNN")
-NAMES.update({"M4-64x2": "M4 两层 GNN（重复 A）", "M4-64x3": "M4 三层 GNN（重复 A）"})
+             Teacher="八候选实算教师", MedianGNN="M4 两层 GNN（训练种子 6912）", CNN="全量周期 CNN")
+NAMES.update({"M4-64x2": "M4 两层 GNN（训练种子 6910）", "M4-64x3": "M4 三层 GNN（训练种子 6910）"})
 NAMES_EN = dict(SIMP="SIMP", M1="Historical GNN (M1)", M2="Demonstration GNN (M2)",
                 M3="Feedback GNN (M3)", Teacher="Eight-candidate teacher",
-                MedianGNN="M4 two-layer GNN (fit C)", CNN="Full-data periodic CNN")
-NAMES_EN.update({"M4-64x2": "M4 two-layer GNN (fit A)",
-                 "M4-64x3": "M4 three-layer GNN (fit A)"})
+                MedianGNN="M4 two-layer GNN (training seed 6912)", CNN="Full-data periodic CNN")
+NAMES_EN.update({"M4-64x2": "M4 two-layer GNN (training seed 6910)",
+                 "M4-64x3": "M4 three-layer GNN (training seed 6910)"})
 
 
 def rows(name):
@@ -146,9 +146,9 @@ def encoder_pairs(data, library):
         if r["model"] in quarter:
             insert(quarter[r["model"]], (r["seed"], r["task"]), observation(r))
     comparisons = (
-        ("四分之一", "A（中位）", quarter["cnn_f04_s6910"], quarter["gnn64x2_f04_s6910"]),
-        ("全量", "A", data["CNN"], data["M4-64x2"]),
-        ("全量", "C（中位）", data["CNN"], data["MedianGNN"]),
+        ("四分之一", "6910（中位）", quarter["cnn_f04_s6910"], quarter["gnn64x2_f04_s6910"]),
+        ("全量", "6910", data["CNN"], data["M4-64x2"]),
+        ("全量", "6912（中位）", data["CNN"], data["MedianGNN"]),
     )
     lines = []
     for label, seed, cnn, gnn in comparisons:
@@ -162,6 +162,9 @@ def encoder_pairs(data, library):
                      + f"{excess[0]:.2f} & {excess[1]:.2f}" + r"\\")
     lines[-1] = lines[-1].removesuffix(r"\\")
     (ROOT / "encoder_pairs_rows_zh.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    english = [line.replace("四分之一", "Quarter").replace("全量", "Full")
+               .replace("（中位）", " (median)") for line in lines]
+    (ROOT / "encoder_pairs_rows_en.tex").write_text("\n".join(english) + "\n", encoding="utf-8")
 
 
 def teacher_comparison(data, languages=("zh", "en")):
@@ -170,7 +173,7 @@ def teacher_comparison(data, languages=("zh", "en")):
     counts_en = []
     labels = (
         ("CNN", "全量 CNN", "full-data CNN"),
-        ("MedianGNN", "全量开发集中位 GNN", "full-data development-median GNN"),
+        ("MedianGNN", "全量两层 GNN（训练种子 6912）", "full-data two-layer GNN (training seed 6912)"),
     )
     for method, label_zh, label_en in labels:
         common, teacher_wins, model_wins, ties = paired_material(teacher, data[method])

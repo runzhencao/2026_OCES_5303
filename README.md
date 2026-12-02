@@ -1,6 +1,6 @@
 # 2026 OCES 5303
 
-This repository contains two assignments on coastal prokaryotic abundance and an extended project on lightweight, load-bearing lattices by Runzhen Cao.
+This repository contains two assignments on coastal prokaryotic abundance and an extended project on lightweight, stiffness-constrained lattices by Runzhen Cao.
 
 | Coursework | Report | Reproduce |
 | --- | --- | --- |

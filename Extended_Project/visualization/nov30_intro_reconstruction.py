@@ -31,7 +31,7 @@ def main(zh):
                            data[f'owner{step}'], f"IoU = {data['iou']:.3f}" if step == 70 else ''))
         draw('nov30_intro_reconstruction', panels, zh)
     with np.load(ROOT / 'data/matched_geometry_example.npz') as data:
-        labels = ['起点 H' if zh else 'Start H', 'METASET', 'CNN', 'GNN (C)', 'SIMP',
+        labels = ['起点 H' if zh else 'Start H', 'METASET', 'CNN', 'GNN\n训练种子 6912' if zh else 'GNN\nTraining seed 6912', 'SIMP',
                   '教师' if zh else 'Teacher']
         panels = []
         for i, label in enumerate(labels):
